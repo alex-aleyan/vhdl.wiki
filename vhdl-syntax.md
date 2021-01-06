@@ -15,132 +15,123 @@ din(31 downto 6) <= (others => '0');
 din(5 downto 0)  <= flt_out( ... );
 ```
 
-### All:
-```
-CHAPTER 1
+## All:
+
+### CHAPTER 1
 
 Types of quantities:
-1) integer
-2) bit
-3) bit-vectors
+1. integer
+1. bit
+1. bit-vectors
 
 Flow:
 1. Design Entry:
-	1) System Specification, architecture and code implementation.
-2. Simulations: Timing diagrams
-3. Synthesis Optimization - Determines how exactly the circuit will be realized in a specific hardware: 
-	1) Net-list, log and schematics.
-	2) Component and interconnection Delay
+    1. System Specification, architecture and code implementation.
+1. Simulations: Timing diagrams
+1. Synthesis Optimization - Determines how exactly the circuit will be realized in a specific hardware: 
+	1. Net-list, log and schematics.
+	1. Component and interconnection Delay
 
-	Popular Synthesis tools: Synplify Pro by Synopsys, Quartus II by Alter, and Leonardo spectrum by Mentro graphics
+Popular Synthesis tools: 
+1. Synplify Pro by Synopsys.
+1. Quartus II by Alter.
+1. Vivado by XILINX
+1. Leonardo spectrum by Mentro graphics.
 
-Netlist:  A textual representation of circuit schematic in terms of a number of components, identifying each component and nets that are connecting the components. 
+**Netlist**:  A textual representation of circuit schematic in terms of a number of components, identifying each component and nets that are connecting the components. 
   	
-RTL:  A level of description of a digital circuit in which operation if spread over several clock cycles describes circuit behavior as a ﬂow of data between registers. 
+**RTL**:  A level of description of a digital circuit in which operation if spread over several clock cycles describes circuit behavior as a ﬂow of data between registers. 
   
-Simulation:  A process of functional veriﬁcation of the circuit using a model of the circuit without an actual hardware in place under the given set of stimuli/conditions (test data), and the output is timing waveforms. 
+**Simulation:**  A process of functional veriﬁcation of the circuit using a model of the circuit without an actual hardware in place under the given set of stimuli/conditions (test data), and the output is timing waveforms. 
 
- SUMMARY 
- * CAD tools are design automation tools used for designing of complex circuits. 
- * Use of CAD tools depends on the level of circuit to be designed. 
- * HDLs are important EDA tools that are used for circuit design even when circuit schematic is not known and only functionality of the circuit to be designed is known. 
- * Any EDA tool has three steps to follow: DESIGN ENTRY, SIMULATION AND SYNTHESIS. 
- * Simulation is used for functional and timing veriﬁcation, while synthesis is used for circuit and timing analysis, based on the family of components used. 
-* Any HDL should essentially have the capability to describe circuit functionality and the ability to abstract the true behavior of a circuit. 
- * VHDL and Verilog are the two most popularly used HDLs. 
- * VHDL stands for Very High Speed Integrated Circuit (VHSIC) Hardware Description Language.
+SUMMARY: 
+- CAD tools are design automation tools used for designing of complex circuits. 
+- Use of CAD tools depends on the level of circuit to be designed. 
+- HDLs are important EDA tools that are used for circuit design even when circuit schematic is not known and only functionality of the circuit to be designed is known. 
+- Any EDA tool has three steps to follow: DESIGN ENTRY, SIMULATION AND SYNTHESIS. 
+- Simulation is used for functional and timing veriﬁcation, while synthesis is used for circuit and timing analysis, based on the family of components used. 
+- Any HDL should essentially have the capability to describe circuit functionality and the ability to abstract the true behavior of a circuit. 
+    - VHDL and Verilog are the two most popularly used HDLs. 
+    - VHDL stands for Very High Speed Integrated Circuit (VHSIC) Hardware Description Language.
 
+### CHAPTER 2: CLASSES AND TYPES:
 
-CHAPTER 2
-CLASSES AND TYPES:
-
-2.3 FEATURES OF VHDL:
+#### FEATURES OF VHDL:
 VHDL is a powerful design language with ability to model digital systems at different levels of abstraction varying from gates to complex digital systems.  
-  	
-	Features of VHDL are listed as follows:
+Features of VHDL are listed as follows:
 	
-	1.  VHDL is a hardware description language used for design entry and simulation of digital circuits.
+1. VHDL is a hardware description language used for design entry and simulation of digital circuits.
+1. VHDL is an event-driven language; that is, whenever an event occurs on signals in VHDL it triggers the execution of the statement. (event refers to the change in value).
+1. VHDL is technology platform-independent language and portable by allowing different vendors to use same design descriptions across different target technologies for implementation, even though it offers ﬂexibility to work with speciﬁc technology too.
+1. VHDL allows both concurrent as well as sequential modelling which are effective in capturing the features of real-life complex circuits consisting both concurrent COMBINATIONAL logic as well as synchronous SEQUENTIAL logic.
+1. It gives user the ﬂexibility to deﬁne the data-types that are speciﬁc to user needs apart from the predeﬁned types.
+1. It strongly supports code reusability and code sharing by including features of packages, user-deﬁned libraries and subprograms.
+1. It includes advance features of conﬁguration allowing multiple architectures that are existent for the same design.	
+1. VHDL supports ﬂexible design methodologies: top-down approach, in which the system is designed at a higher level and then reﬁned to its schematic using simulation and synthesis; bottom-up approach in which the design is started at its gate level and the smaller modules are brought together and simulated to verify its functional behavior as a system; or mixed approach  which uses both top-down as well as bottom-up approach.
+1. It is a CASE-INSENSITIVE language, that is, it does not differentiate between lowercase and upper-case letters. Internally, a compiler converts all characters to uppercase.
+1. VHDL is also said to be strongly typed language, that is, it does not support implicit conversion between data types. Thus, conversion functions are used to convert from one type to another.
+1. It allows general purpose designs with the help of generics and attributes.
+1. It allows design veriﬁcation at three levels: compilation (syntax check) and simulation, synthesis, and post-synthesis simulation.
 
-2.  VHDL is an event-driven language; that is, whenever an event occurs on signals in VHDL it triggers the execution of the statement. (event refers to the change in value).
+####  BASIC TERMINOLOGIES OF VHDL:
 
-3.   VHDL is technology platform-independent language and portable by allowing different vendors to use same design descriptions across different target technologies for implementation, even though it offers ﬂexibility to work with speciﬁc technology too.
-	
-4.   VHDL allows both concurrent as well as sequential modelling which are effective in capturing the features of real-life complex circuits consisting both concurrent COMBINATIONAL logic as well as synchronous SEQUENTIAL logic.
-	
-	5.   It gives user the ﬂexibility to deﬁne the data-types that are speciﬁc to user needs apart from the predeﬁned types.
-	
-	6.   It strongly supports code reusability and code sharing by including features of packages, user-deﬁned libraries and subprograms.
-	
-	7.   It includes advance features of conﬁguration allowing multiple architectures that are existent for the same design.
-	
-8.   VHDL supports ﬂexible design methodologies: top-down approach, in which the system is designed at a higher level and then reﬁned to its schematic using simulation and synthesis; bottom-up approach in which the design is started at its gate level and the smaller modules are brought together and simulated to verify its functional behavior as a system; or mixed approach  which uses both top-down as well as bottom-up approach.
+- **ENTITY**: Entity is referred to the circuit which is to be modelled. Every entity is deﬁned by a unique name and encodes hardware abstraction of the actual hardware device. It represents the external interface of the circuit that is to be designed. An entity with one external view can have more than one internal view (functionality description). Since VHDL allows a hierarchical design, one entity when used in the description of another higher level entity is referred to as a component.
+- **ARCHITECTURE**: All entities to be designed in VHDL have an architecture description. The architecture describes the functionality of the entity. A single entity can have multiple architectures. Single entity can have multiple architectures in a single file or two different files with their own same-named entity and different architectural implementation.	
+- **COFIGURATION**: In case of entity with multiple architectures, a conﬁguration is used to bind an entity to a particular architecture for simulation or bind a component instance to an entity — architecture pair.
+- **SUBPROGRAMS**: Subprograms are user-deﬁned pieces of code that are written to perform speciﬁc functions and can be stored and reused when needed. The VHDL supports two types of subprograms—FUNCTIONS and PROCEDURES.
+- **PACKAGE** (Similar to Header Files in C): A package is a collection of commonly used data types and subprograms that are used in a design allowing it to be reused by being included in the design in a similar way as header ﬁles are included in C/C++.
+- **LIBRARY**: To create a design in VHDL the ﬁrst step is to include libraries that are needed in design. A VHDL library is nothing but a collection of all in-built deﬁned language constructs like predeﬁned data types, conversion functions, language features and so on. Library stores all this information in the form of packages consisting of functions, type deﬁnitions and procedures.  The VHDL being an IEEE standard has a predeﬁned library IEEE which contains packages such as STD_LOGIC_1164, STD_LOGIC_ARITH, STD_LOGIC_UNSIGNED, and STD_LOGIC_SIGNED; and library STD containing package standard. All user-defined packages and programs are by default stored in library called WORK.
 
-9.   It is a CASE-INSENSITIVE language, that is, it does not differentiate between lowercase and upper-case letters. Internally, a compiler converts all characters to uppercase.
-	
-10.   VHDL is also said to be strongly typed language, that is, it does not support implicit conversion between data types. Thus, conversion functions are used to convert from one type to another.
-	
-	11.   It allows general purpose designs with the help of generics and attributes.
-	
-	12.  It allows design veriﬁcation at three levels: compilation (syntax check) and simulation, synthesis, and post-synthesis simulation.
+- A true hardware abstraction in a VHDL requires a VHDL entity and a VHDL architecture as follows:
+    - The **ENTITY** deﬁnes an external interface. It defines how the outside world sees it by specifying the number of pins available and whether the pins are input or outputs. Think of it as specifying the physical appearance of an IC chip, the number of pins the chip is to have and whether the pins are input or outputs of the chip.
+    - The **ARCHITECTURE** deﬁnes internal functionality. The "guts" of the module; the circuitry inside the chip the user doesn’t see with his eyes, but can find shown as a schematic in the chip’s datasheet.
 
-2.4 BASIC TERMINOLOGIES OF VHDL:
+```
+    entity some_module is
+    generic (
+        MAX_COUNT  : natural := 0; 
+        MIN_COUNT  : natural := 7;
+        DATA_WIDTH : natural := 32;
+    );
+    port (	
+        clk       : in  std_logic; 
+        enable    : in  std_logic;
+        data_in   : in std_logic_vector(DATA_WIDTH-1 downto 0);
+        done      : out std_logic 
+    );
+    end some_module;
+```
 
-ENTITY: Entity is referred to the circuit which is to be modelled. Every entity is deﬁned by a unique name and encodes hardware abstraction of the actual hardware device. It represents the external interface of the circuit that is to be designed. An entity with one external view can have more than one internal view (functionality description). Since VHDL allows a hierarchical design, one entity when used in the description of another higher level entity is referred to as a component.
-	
-ARCHITECTURE: All entities to be designed in VHDL have an architecture description. The architecture describes the functionality of the entity. A single entity can have multiple architectures. Single entity can have multiple architectures in a single file or two different files with their own same-named entity and different architectural implementation.
-	
-COFIGURATION: In case of entity with multiple architectures, a conﬁguration is used to bind an entity to a particular architecture for simulation or bind a component instance to an entity — architecture pair.
+SIGNAL some_name_of_signal : TYPE := some_initial_value;   --inside the ARCHITECTURE section of your code  \
+	```SIGNAL counter : integer range MIN_COINT to MAX_COUNT:=0;```
 
-SUBPROGRAMS: Subprograms are user-deﬁned pieces of code that are written to perform speciﬁc functions and can be stored and reused when needed. The VHDL supports two types of subprograms—FUNCTIONS and PROCEDURES.
-   
-PACKAGE (Similar to Header Files in C): A package is a collection of commonly used data types and subprograms that are used in a design allowing it to be reused by being included in the design in a similar way as header ﬁles are included in C/C++.
-   
-LIBRARY: To create a design in VHDL the ﬁrst step is to include libraries that are needed in design. A VHDL library is nothing but a collection of all in-built deﬁned language constructs like predeﬁned data types, conversion functions, language features and so on. Library stores all this information in the form of packages consisting of functions, type deﬁnitions and procedures.  The VHDL being an IEEE standard has a predeﬁned library IEEE which contains packages such as STD_LOGIC_1164, STD_LOGIC_ARITH, STD_LOGIC_UNSIGNED, and STD_LOGIC_SIGNED; and library STD containing package standard. All user-defined packages and programs are by default stored in library called WORK.
+CONSTANT some_name_of_constant 		: TYPE 		:= some_initial_value;   --inside the ARCHITECTURE section of your code  \
+	```CONSTANT MAX_VALUE : natural := 5;```
 
-A true hardware abstraction in a VHDL requires a VHDL entity and a VHDL architecture as follows:
- * The ENTITY deﬁnes an external interface. It defines how the outside world sees it by specifying the number of pins available and whether the pins are input or outputs. Think of it as specifying the physical appearance of an IC chip, the number of pins the chip is to have and whether the pins are input or outputs of the chip.
- * The ARCHITECTURE deﬁnes internal functionality. The "guts" of the module; the circuitry inside the chip the user doesn’t see with his eyes, but can find shown as a schematic in the chip’s datasheet.
-
-some_name_of_port 		: MODE	TYPE;			       --inside the ENTITY section of your code
-	Ex: port (	clk 	:in	std_logic; 
-enable 	:in	std_logic;
-done	:out	std_logic );
-
-some_name_of_generic 			: TYPE 		:= some_initial_value;   --inside the ENTITY section of your code
-	Ex: generic (MAX_COUNT		:natural 	:= 0; 
-    MIN_COUNT		:natural 	:= 7 );
-
-SIGNAL some_name_of_signal 		: TYPE 		:= some_initial_value;   --inside the ARCHITECTURE section of your code
-	Ex: SIGNAL counter		:integer range MIN_COINT to MAX_COUNT :=0;
-
-CONSTANT some_name_of_constant 		: TYPE 		:= some_initial_value;   --inside the ARCHITECTURE section of your code
-	Ex: CONSTANT MAX_VALUE		:natural := 5;
-
-VARIABLE some_name_of_variable 		: TYPE 		:= some_initial_value;   --inside the PROCESS of an ARCHITECTURE section 
-	Ex:  VARIABLE counter		:integer range MIN_COINT to MAX_COUNT :=0;
+VARIABLE some_name_of_variable 		: TYPE 		:= some_initial_value;   --inside the PROCESS of an ARCHITECTURE section \
+	```VARIABLE counter : integer range MIN_COUNT to MAX_COUNT:=0;```
 
 
 
 MODE : is one of the reserved words to indicate the PORT direction and can be one of the next keywords:
+- IN —unidirectional port, indicating that the signal is an input and data can be written to from the outside world of the component.
+- OUT— unidirectional port, indicating that the signal is an output of the entity whose value can only be read.
+- BUFFER— bidirectional port, indicating that the signal is an output of the entity whose value can be read inside the entity’s architecture
+- INOUT —bidirectional port, indicating that the signal can be an input or an output.
 
-* IN —unidirectional port, indicating that the signal is an input and data can be written to from the outside world of the component.
-* OUT— unidirectional port, indicating that the signal is an output of the entity whose value can only be read.
-* BUFFER— bidirectional port, indicating that the signal is an output of the entity whose value can be read inside the entity’s architecture
-* INOUT —bidirectional port, indicating that the signal can be an input or an output.
-
-TYPE:   a built-in or user-deﬁned signal type. Examples of types are bit, bit_vector, Boolean, character, std_logic, and std_ulogic.
-	Bit Strings Types:
-* BIT — can have the values 0 and 1
-* BIT_VECTOR— is a vector of bit values (e.g., bit_vector (0–7))
-* STD_LOGIC, STD_ULOGIC, STD_LOGIC_VECTOR, STD_ULOGIC_VECTOR: std_ulogic and std_logic are preferred over the bit and bit_vector types.
+TYPE:   a built-in or user-deﬁned signal type. Examples of types are **BIT, BIT_VECTOR, BOOLEAN, CHARACTER, STD_LOGIC, AND STD_ULOGIC**.
+- **BIT** — can have the values 0 and 1
+- **BIT_VECTOR** — is a vector of bit values (e.g., bit_vector (0–7))
+- **STD_LOGIC, STD_ULOGIC, STD_LOGIC_VECTOR, STD_ULOGIC_VECTOR** (**std_ulogic** and **std_logic** are preferred over the **bit** and **bit_vector types**).
 
 Value Types  (not used for ports; generics, signals, or variables only):
-*    BOOLEAN — can take on TRUE and FALSE values only.
-*    INTEGER — can have a range of integer values.
-*    REAL — can have a range of real values.
-*    CHARACTER — any printing character.
-*    TIME — to indicate time.
+- **BOOLEAN** — can take on TRUE and FALSE values only.
+- **INTEGER** — can have a range of integer values.
+- **REAL** — can have a range of real values.
+- **CHARACTER** — any printing character.
+- **TIME — to indicate time.
 
+```
 CHAPTER 3:
 OBJECTS:
 
