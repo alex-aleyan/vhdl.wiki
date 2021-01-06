@@ -103,15 +103,15 @@ MODE : is one of the reserved words to indicate the PORT direction and can be on
 - **BUFFER** - bidirectional port, indicating that the signal is an output of the entity whose value can be read inside the entity’s architecture
 - **INOUT** - bidirectional port, indicating that the signal can be an input or an output.
 
-TYPE:   a built-in or user-deﬁned signal type. Examples of types are **BIT, BIT_VECTOR, BOOLEAN, CHARACTER, STD_LOGIC, AND STD_ULOGIC**.
+Value Types  (not used for ports; generics, signals, or variables only):
 - **BIT** - can have the values 0 and 1
 - **BIT_VECTOR** - is a vector of bit values (e.g., bit_vector (0–7))
-- **STD_LOGIC, STD_ULOGIC, STD_LOGIC_VECTOR, STD_ULOGIC_VECTOR** (**std_ulogic** and **std_logic** are preferred over the **bit** and **bit_vector types**).
-
-Value Types  (not used for ports; generics, signals, or variables only):
+- **STD_LOGIC, STD_ULOGIC, STD_LOGIC_VECTOR, STD_ULOGIC_VECTOR** (**std_ulogic** and **std_logic** are preferred over the **bit** and **bit_vecto
 - **BOOLEAN** - can take on TRUE and FALSE values only.
-- **INTEGER** - can have a range of integer values.
-- **REAL** - can have a range of real values.
+- **INTEGER** - can have a range of integer values from -2147483647 to +2147483647.
+- **NATURAL** - can have a range of integer values from 0 to 2147483647.
+- **POSITIVE** - can have a range of integer values from 1 to 2147483647.
+- **REAL** - can have a range of real values (non synthesizable).
 - **CHARACTER** - any printing character.
 - **TIME** - to indicate time.
 
