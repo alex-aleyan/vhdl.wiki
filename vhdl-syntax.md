@@ -85,23 +85,7 @@ Features of VHDL are listed as follows:
 - A true hardware abstraction in a VHDL requires a VHDL entity and a VHDL architecture as follows:
     - The **ENTITY** deﬁnes an external interface. It defines how the outside world sees it by specifying the number of pins available and whether the pins are input or outputs. Think of it as specifying the physical appearance of an IC chip, the number of pins the chip is to have and whether the pins are input or outputs of the chip.
     - The **ARCHITECTURE** deﬁnes internal functionality. The "guts" of the module; the circuitry inside the chip the user doesn’t see with his eyes, but can find shown as a schematic in the chip’s datasheet.
-
-```
-    entity some_module is
-    generic (
-        MAX_COUNT  : natural := 0; 
-        MIN_COUNT  : natural := 7;
-        DATA_WIDTH : natural := 32;
-    );
-    port (	
-        clk       : in  std_logic; 
-        enable    : in  std_logic;
-        data_in   : in std_logic_vector(DATA_WIDTH-1 downto 0);
-        done      : out std_logic 
-    );
-    end some_module;
-```
-
+    
 SIGNAL some_name_of_signal : TYPE := some_initial_value;   --inside the ARCHITECTURE section of your code  \
 	```SIGNAL counter : integer range MIN_COINT to MAX_COUNT:=0;```
 
@@ -114,25 +98,159 @@ VARIABLE some_name_of_variable 		: TYPE 		:= some_initial_value;   --inside the 
 
 
 MODE : is one of the reserved words to indicate the PORT direction and can be one of the next keywords:
-- IN —unidirectional port, indicating that the signal is an input and data can be written to from the outside world of the component.
-- OUT— unidirectional port, indicating that the signal is an output of the entity whose value can only be read.
-- BUFFER— bidirectional port, indicating that the signal is an output of the entity whose value can be read inside the entity’s architecture
-- INOUT —bidirectional port, indicating that the signal can be an input or an output.
+- **IN** - unidirectional port, indicating that the signal is an input and data can be written to from the outside world of the component.
+- **OUT** - unidirectional port, indicating that the signal is an output of the entity whose value can only be read.
+- **BUFFER** - bidirectional port, indicating that the signal is an output of the entity whose value can be read inside the entity’s architecture
+- **INOUT** - bidirectional port, indicating that the signal can be an input or an output.
 
 TYPE:   a built-in or user-deﬁned signal type. Examples of types are **BIT, BIT_VECTOR, BOOLEAN, CHARACTER, STD_LOGIC, AND STD_ULOGIC**.
-- **BIT** — can have the values 0 and 1
-- **BIT_VECTOR** — is a vector of bit values (e.g., bit_vector (0–7))
+- **BIT** - can have the values 0 and 1
+- **BIT_VECTOR** - is a vector of bit values (e.g., bit_vector (0–7))
 - **STD_LOGIC, STD_ULOGIC, STD_LOGIC_VECTOR, STD_ULOGIC_VECTOR** (**std_ulogic** and **std_logic** are preferred over the **bit** and **bit_vector types**).
 
 Value Types  (not used for ports; generics, signals, or variables only):
-- **BOOLEAN** — can take on TRUE and FALSE values only.
-- **INTEGER** — can have a range of integer values.
-- **REAL** — can have a range of real values.
-- **CHARACTER** — any printing character.
-- **TIME — to indicate time.
+- **BOOLEAN** - can take on TRUE and FALSE values only.
+- **INTEGER** - can have a range of integer values.
+- **REAL** - can have a range of real values.
+- **CHARACTER** - any printing character.
+- **TIME** - to indicate time.
+
+**Flip Flop Module**:
+```
+entity ff is
+generic (
+    DATA_WIDTH : natural := 32;
+);
+port (	
+    CLOCK       : in  std_logic; 
+    DATA_IN   : in  std_logic_vector(DATA_WIDTH-1 downto 0);
+    DATA_OUT  : out std_logic_vector(DATA_WIDTH-1 downto 0);
+);
+end ff ;
+
+architecture ff_arch of ff is
+    
+    signal   data      : std_logic_vector(DATA_WIDTH-1 downto 0);  
+    
+begin
+
+   FF_P : process(CLOCK)
+       if (rising_edge(CLOCK)) then
+           data     <= DATA_IN;
+           DATA_OUT <= data;
+       end if;
+   end process;
+   
+end ff;
+```
+
+**Counter**:
+```
+entity counter is
+generic (
+    MAX_COUNT  : natural := 0; 
+    MIN_COUNT  : natural := 7;
+    DATA_WIDTH : natural := 32;
+);
+port (	
+    CLOCK      : in  std_logic; 
+    RESET      : in  std_logic;
+    COUNT_OUT  : out std_logic_vector(DATA_WIDTH-1 downto 0);
+);
+end counter ;
+
+architecture sreset_counter_arch of counter is
+    
+    constant MAX_VALUE : natural := 5;     
+    signal   count     : std_logic_vector(DATA_WIDTH-1 downto 0);  
+    
+begin
+
+    COUNTER_P : process(CLOCK)
+        if (rising_edge(CLOCK)) then
+            count <= count + 1;
+            if (RESET = '1') then -- synchronous reset
+                count <= (others=>'0');
+            end if;
+        end if;
+    end process;
+
+end sreset_counter_arch;
+
+
+architecture areset_counter_arch of counter is
+    
+    constant MAX_VALUE : natural := 5;     
+    signal   count     : std_logic_vector(DATA_WIDTH-1 downto 0);  
+    
+begin
+
+    COUNTER_P : process(CLOCK, RESET)
+        
+        if (RESET = '1') then -- asynchronous reset
+            count <= (others=>'0');
+        elsif (rising_edge(CLOCK)) then
+            count <= count + 1;
+        end if;
+    end process;
+
+    COUNT_OUT <= data;
+   
+end areset_counter_arch;
+```
+
+**Top Module**:
+```
+entity top is 
+    generic (
+        PL_LINK_CAP_MAX_LINK_WIDTH  : integer := 4
+    );
+    port (
+        CLOCK_IN;
+        RESET_IN
+    );
+
+end;
+
+architecture toparch of top is
+
+    signal   count     : std_logic_vector(DATA_WIDTH-1 downto 0);  
+
+    component counter is
+    generic (
+        MAX_COUNT  : natural := 0; 
+        MIN_COUNT  : natural := 7;
+        DATA_WIDTH : natural := 32;
+    );
+    port (	
+        CLOCK      : in  std_logic; 
+        RESET      : in  std_logic;
+        COUNT_OUT  : out std_logic_vector(DATA_WIDTH-1 downto 0);
+    );
+    end component counter ;
+ 
+begin
+
+    -- component mapping
+    COUNTER_I: entity work.counter(sreset_counter_arch)
+    generic map (
+        MAX_COUNT  => 0, 
+        MIN_COUNT  => 7,
+        DATA_WIDTH => 32;
+    )
+    port(
+        CLOCK      => CLOCK_IN,
+        RESET      => RESET_IN,
+        COUNT_OUT  => count
+    );
+
+end architecture toparch;
+```
+
+### CHAPTER 3:
 
 ```
-CHAPTER 3:
+
 OBJECTS:
 
 DEFERRED CONSTANTS: A constant can be declared inside Entity Declaration, Architecture Declaration, or inside a Process-Declarative part.
