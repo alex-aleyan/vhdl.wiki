@@ -5,7 +5,7 @@
   use IEEE.math_real."log2";
   result := integer(ceil(log2(real(a))));
   ```
-- [EXT()]():
+- [EXT()](https://www.csee.umbc.edu/portal/help/VHDL/packages/std_logic_arith_syn.vhd):
   ```
   record_b.longer_field <= EXT( record_a.shorter_field(C_ID_QUAD_RANGE) ,  record_b.longer_field'length );
   ```
