@@ -1,4 +1,4 @@
-### concatenate
+### CONCANTENATION:
 [reference](https://forums.xilinx.com/t5/Design-Methodologies-and/VHDL-others-for-highest-part-of-the-vector/td-p/814140)
 
 Single-assignment:
@@ -14,10 +14,10 @@ Multi-assignment:
 din(31 downto 6) <= (others => '0');
 din(5 downto 0)  <= flt_out( ... );
 ```
-### attributes
+### ATTRIBUTES:
 - https://www.csee.umbc.edu/portal/help/VHDL/attribute.html
 
-### [VHDL Vector Arithmetic using Numeric_std](https://www.doulos.com/knowhow/vhdl/vhdl-vector-arithmetic-using-numeric_std/)
+### [VHDL Vector Arithmetic using Numeric_std:](https://www.doulos.com/knowhow/vhdl/vhdl-vector-arithmetic-using-numeric_std/)
 ![](https://github.com/alex-aleyan/vhdl/blob/main/images/numeric_std_conversions.gif)
 ![](https://github.com/alex-aleyan/vhdl/blob/main/images/numeric_std_summary.gif)
 ## All:
