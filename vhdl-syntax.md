@@ -14,6 +14,9 @@ Multi-assignment:
 din(31 downto 6) <= (others => '0');
 din(5 downto 0)  <= flt_out( ... );
 ```
+### attributes
+- https://www.csee.umbc.edu/portal/help/VHDL/attribute.html
+
 
 ## All:
 
