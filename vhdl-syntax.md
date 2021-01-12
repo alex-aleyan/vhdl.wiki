@@ -25,7 +25,14 @@ din(5 downto 0)  <= flt_out( ... );
 ### [VHDL Vector Arithmetic using Numeric_std:](https://www.doulos.com/knowhow/vhdl/vhdl-vector-arithmetic-using-numeric_std/)
 ![](https://github.com/alex-aleyan/vhdl/blob/main/images/numeric_std_conversions.gif)
 ![](https://github.com/alex-aleyan/vhdl/blob/main/images/numeric_std_summary.gif)
+
+### VHDL Predefined Types from the package standard 
+- https://www.csee.umbc.edu/portal/help/VHDL/types.html
+
+
+
 ## All:
+
 
 ### CHAPTER 1
 
