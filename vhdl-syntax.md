@@ -17,6 +17,7 @@ din(5 downto 0)  <= flt_out( ... );
 ### attributes
 - https://www.csee.umbc.edu/portal/help/VHDL/attribute.html
 
+### [VHDL Vector Arithmetic using Numeric_std](https://www.doulos.com/knowhow/vhdl/vhdl-vector-arithmetic-using-numeric_std/)
 
 ## All:
 
