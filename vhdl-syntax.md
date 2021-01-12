@@ -1,6 +1,14 @@
 ### FUNCTIONS
-- log2: https://stackoverflow.com/questions/12750007/vhdl-use-the-length-of-an-integer-generic-to-determine-number-of-select-lines
+- [log2](https://stackoverflow.com/questions/12750007/vhdl-use-the-length-of-an-integer-generic-to-determine-number-of-select-lines)
+  ```
+  use IEEE.math_real."ceil";
+  use IEEE.math_real."log2";
+  result := integer(ceil(log2(real(a))));
+  ```
 - ext:
+  ```
+  record_b.longer_field <= EXT( record_a.shorter_field(C_ID_QUAD_RANGE) ,  record_b.longer_field'length );
+  ```
 - conv_integer()
  
 ### CONCANTENATION:
