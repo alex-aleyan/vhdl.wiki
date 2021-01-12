@@ -1,3 +1,7 @@
+### FUNCTIONS
+- log2: https://stackoverflow.com/questions/12750007/vhdl-use-the-length-of-an-integer-generic-to-determine-number-of-select-lines
+- ext: 
+ 
 ### CONCANTENATION:
 [reference](https://forums.xilinx.com/t5/Design-Methodologies-and/VHDL-others-for-highest-part-of-the-vector/td-p/814140)
 
