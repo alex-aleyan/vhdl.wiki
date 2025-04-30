@@ -192,7 +192,7 @@ Value Types  (not used for ports; generics, signals, or variables only):
 - **INTEGER** - can have a range of integer values.
     - **NATURAL** - ranges from 0 to INTEGER'HIGH
     - **POSITIVE** - ranges from 1 to INTEGER'HIGH
-- **REAL** - can have a range of real values.
+- **REAL** - can have a range of real values (floating point decimal from -1.0E38 to +1.0E38).
 - **CHAR** - any printing character.
 - **TIME** - to indicate time.
 
