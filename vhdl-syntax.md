@@ -190,6 +190,8 @@ TYPE:   a built-in or user-deﬁned signal type. Examples of types are **BIT, BI
 Value Types  (not used for ports; generics, signals, or variables only):
 - **BOOLEAN** - can take on TRUE and FALSE values only.
 - **INTEGER** - can have a range of integer values.
+    - **NATURAL** - ranges from 0 to INTEGER'HIGH
+    - **POSITIVE** - ranges from 1 to INTEGER'HIGH
 - **REAL** - can have a range of real values.
 - **CHAR** - any printing character.
 - **TIME** - to indicate time.
