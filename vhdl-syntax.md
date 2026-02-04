@@ -17,10 +17,10 @@
 Single-assignment:
 ```
 din <=              (26x"0"  , flt_out(37 downto 32)) ; -- vhdl 2008
-din <=      x"000000" & "00" & flt_out(37 downto 32); 
-din <= (31 downto  6 => '0') & flt_out(37 downto 32);
-din <= ( 1     to 26 => '0') & flt_out(37 downto 32);
-din <=               26x"0"  & flt_out(37 downto 32); -- 2008
+din <=      x"000000" & "00" & flt_out(37 downto 32)  ; 
+din <= (31 downto  6 => '0') & flt_out(37 downto 32)  ;
+din <= ( 1     to 26 => '0') & flt_out(37 downto 32)  ;
+din <=               26x"0"  & flt_out(37 downto 32)  ; -- 2008
 ```
 Multi-assignment:
 ```
