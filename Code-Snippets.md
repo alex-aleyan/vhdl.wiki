@@ -38,10 +38,21 @@ end process sr_proc;
 ```
 deserializer_proc: process(clk, rst)
 begin
-    if reset = '1' then
-
-    elsif falling_edge(clk) then
-
+    if (rst= '1') then
+        deserializer_data      <= (others => '0');
+        hand_shake             <= (others => '0');
+        bit_counter            <= (others => '0');
+        shift_register_data_in <= '0';   
+    elsif falling_edge(clk) then 
+        deserializer_data      <= deserializer_data;
+        hand_shake             <= hand_shake ;
+        bit_counter            <= bit_counter + 1 ;
+        shift_register_data_in <= shift_register_data_in (6 downto 0) & serial_data_in;
+        if ( bit_counter = x"7" ) then
+            bit counter       <= (others => '0');
+            hand_shake        <= not hand_shake ;
+            deserializer_data <= shift_register_data_in (6 downto 0) & serial_data_in;
+        end if;
     end if;
-end process sr_proc;
+end process deserializer_proc;
 ```
