@@ -40,7 +40,7 @@ deserializer_proc: process(clk, rst)
 begin
     if reset = '1' then
 
-    elsif rising_edge(clk) then
+    elsif falling_edge(clk) then
 
     end if;
 end process sr_proc;
