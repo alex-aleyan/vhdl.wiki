@@ -45,6 +45,9 @@ begin
         deserialized_data      <= (others => '0'); 
 
     elsif falling_edge(clk) then 
+
+        shift_register_data_in <= shift_register_data_in (6 downto 0) & serial_data_in;
+
         hand_shake             <= hand_shake ;
         bit_counter            <= bit_counter + 1 ;
         deserialized_data      <= deserialized_data;
@@ -54,8 +57,6 @@ begin
             bit counter       <= (others => '0');
             deserialized_data <= shift_register_data_in (6 downto 0) & serial_data_in;
         end if;
-
-        shift_register_data_in <= shift_register_data_in (6 downto 0) & serial_data_in;
 
     end if;
 end process deserializer_proc;
