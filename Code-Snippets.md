@@ -55,6 +55,7 @@ begin
             bit counter       <= (others => '0');
             deserialized_data <= shift_register_data_in (6 downto 0) & serial_data_in;
         end if;
+
     end if;
 end process deserializer_proc;
 ```
