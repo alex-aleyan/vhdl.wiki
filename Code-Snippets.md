@@ -31,3 +31,17 @@ begin
     end if;
 end process sr_proc;
 ```
+
+
+### Deserializer:
+
+```
+deserializer_proc: process(clk, rst)
+begin
+    if reset = '1' then
+        shift_reg <= clear_my_record;
+    elsif rising_edge(clk) then
+        shift_reg <= shift_reg(SHIFT_REG_DEPTH-1 downto 1) & new_data;
+    end if;
+end process sr_proc;
+```
