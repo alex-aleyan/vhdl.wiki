@@ -1,3 +1,9 @@
+### Resources:
+- numeric_std vs std_logic_arith (bad)
+  - https://www.doulos.com/knowhow/vhdl/vhdl-vector-arithmetic-using-numeric_std/
+  - https://community.altera.com/discussions/fpga-device/numeric-std-vs-std-logic-arith-packages/67183
+  - https://nandland.com/vhdl-math-std_logic_arith-vs-numeric_std/
+
 ### FUNCTIONS
 - [LOG2()](https://stackoverflow.com/questions/12750007/vhdl-use-the-length-of-an-integer-generic-to-determine-number-of-select-lines)
   ```
